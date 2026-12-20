@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101321">
+  <meta name="description" content="Play GRIDPLAY Tic-Tac-Toe against the computer or challenge a friend.">
+  <title>GRIDPLAY — Tic-Tac-Toe | Yamen Keshta</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body data-theme="midnight">
+  <main class="game-shell">
+    <header class="topbar">
+      <a class="brand" href="./" aria-label="GRIDPLAY home">
+        <span class="brand-mark"><span>X</span><span>O</span></span>
+        <span>GRID<span class="brand-accent">PLAY</span></span>
+      </a>
+      <button class="sound-button" id="soundToggle" type="button" aria-label="Mute sound" aria-pressed="false">
+        <span id="soundIcon">♪</span>
+        <span id="soundLabel">Sound on</span>
+      </button>
+    </header>
+
+    <section class="intro">
+      <p class="eyebrow">THE CLASSIC, REIMAGINED</p>
+      <h1>Tic-Tac-Toe<span>.</span></h1>
+      <p class="subtitle">A little strategy goes a long way.</p>
+    </section>
+
+    <section class="game-card" aria-label="Tic-Tac-Toe game">
+      <div class="game-toolbar">
+        <div class="game-options">
+          <label class="control" for="gameMode">
+            <span>PLAY MODE</span>
+            <select id="gameMode">
+              <option value="cpu">VS COMPUTER</option>
+              <option value="friend">VS FRIEND</option>
+            </select>
+          </label>
+
+          <label class="control" for="difficulty">
+            <span>DIFFICULTY</span>
+            <select id="difficulty">
+              <option value="easy">EASY</option>
+              <option value="medium" selected>MEDIUM</option>
+              <option value="hard">HARD</option>
+            </select>
+          </label>
+
+          <label class="control theme-control" for="themeSelect">
+            <span>THEME</span>
+            <select id="themeSelect">
+              <option value="midnight">MIDNIGHT</option>
+              <option value="ocean">OCEAN</option>
+              <option value="royal">ROYAL</option>
+              <option value="sunset">SUNSET</option>
+              <option value="emerald">EMERALD</option>
+              <option value="ice">ICE</option>
+            </select>
+          </label>
+        </div>
+
+        <button class="reset-button" id="resetScores" type="button" title="Reset scores" aria-label="Reset scores">
+          <span>↻</span><span class="reset-label">Reset scores</span>
+        </button>
+      </div>
+
+      <div class="scoreboard" aria-label="Scoreboard">
+        <div class="score-item active-score" id="xScoreCard">
+          <span class="score-symbol x-symbol">X</span>
+          <span class="score-name" id="xName">YOU</span>
+          <strong id="xScore">0</strong>
+        </div>
+
+        <div class="score-item draws-score" id="drawScoreCard">
+          <span class="score-symbol">＝</span>
+          <span class="score-name">DRAWS</span>
+          <strong id="drawScore">0</strong>
+        </div>
+
+        <div class="score-item" id="oScoreCard">
+          <span class="score-symbol o-symbol">O</span>
+          <span class="score-name" id="oName">CPU</span>
+          <strong id="oScore">0</strong>
+        </div>
+      </div>
+
+      <div class="status-row" aria-live="polite" aria-atomic="true">
+        <span class="turn-indicator" id="turnIndicator">X</span>
+        <p id="gameStatus">Your turn — make a move!</p>
+      </div>
+
+      <div class="board" id="board" role="group" aria-label="Tic-Tac-Toe board">
+        <button class="cell" type="button" data-index="0" aria-label="Empty square 1"></button>
+        <button class="cell" type="button" data-index="1" aria-label="Empty square 2"></button>
+        <button class="cell" type="button" data-index="2" aria-label="Empty square 3"></button>
+        <button class="cell" type="button" data-index="3" aria-label="Empty square 4"></button>
+        <button class="cell" type="button" data-index="4" aria-label="Empty square 5"></button>
+        <button class="cell" type="button" data-index="5" aria-label="Empty square 6"></button>
+        <button class="cell" type="button" data-index="6" aria-label="Empty square 7"></button>
+        <button class="cell" type="button" data-index="7" aria-label="Empty square 8"></button>
+        <button class="cell" type="button" data-index="8" aria-label="Empty square 9"></button>
+      </div>
+
+      <button class="new-game-button" id="newGame" type="button">
+        <span>＋</span> New game
+      </button>
+
+      <p class="keyboard-hint">
+        TIP: Use keys <kbd>1</kbd>–<kbd>9</kbd> to play · <kbd>N</kbd> for a new game
+      </p>
+    </section>
+
+    <footer>MADE WITH <span>♥</span> BY <strong>YAMEN KESHTA</strong></footer>
+  </main>
+</body>
+</html>
